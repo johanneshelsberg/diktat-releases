@@ -1,0 +1,9 @@
+{
+  "name": "diktat-releases",
+  "art": "dokument",
+  "zweige": { "haupt": "main" },
+  "pruefung": "Prüfen",
+  "nachweise": [],
+  "merge": "merge-commit",
+  "roadmap": "README.md"
+}
