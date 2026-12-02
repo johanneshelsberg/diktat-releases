@@ -1,0 +1,24 @@
+name: Prüfen
+
+# Nur PRs: kein Live-Zweig, der Kopf von main braucht keinen eigenen Lauf. Grundprüfung ohne Pakete (pruefen.sh).
+# Regeln: Werkzeugkasten KONVENTIONEN.md, „Prüfen und Workflows“.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+# Neuer Push auf denselben PR bricht den alten Lauf ab
+concurrency:
+  group: pruefen-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  pruefen:                     # = Name im Steckbrief, kleingeschrieben, ä→ae: „Prüfen“ ↔ „pruefen“
+    # Läufer: Repo-Variable LAEUFER = Label des eigenen Runners, leer = GitHub (Werkzeugkasten KONVENTIONEN.md,
+    # „Prüf-Jobs laufen über LAEUFER“).
+    runs-on: ${{ vars.LAEUFER || 'ubuntu-latest' }}
+    timeout-minutes: 5         # ein hängender Lauf kostet sonst bis zu 6 Stunden
+    steps:
+      - uses: actions/checkout@v5
+      - run: ./pruefen.sh
